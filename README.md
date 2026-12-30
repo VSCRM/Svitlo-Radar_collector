@@ -43,24 +43,28 @@ Base URL: `https://vscrm.github.io/Svitlo-Radar_collector`
 curl https://vscrm.github.io/Svitlo-Radar_collector/lviv
 ```
 
-| Path | Response |
-|---|---|
+| Path        | Response                                         |
+| ----------- | ------------------------------------------------ |
 | `/{region}` | Schedule of the region (JSON, no file extension) |
-| `/health` | `ok` |
+| `/health`   | `ok`                                             |
 
 Example response:
 
 ```json
 {
-  "updatedAt": "2026-12-30T07:15:00+02:00",
-  "notice": null,
-  "days": {
-    "2026-12-30": {
-      "1.1": [
-        {"start": "2026-12-30T08:00:00+02:00", "end": "2026-12-30T10:00:00+02:00", "possible": false}
-      ]
-    }
-  }
+	"updatedAt": "2026-12-30T07:15:00+02:00",
+	"notice": null,
+	"days": {
+		"2026-12-30": {
+			"1.1": [
+				{
+					"start": "2026-12-30T08:00:00+02:00",
+					"end": "2026-12-30T10:00:00+02:00",
+					"possible": false
+				}
+			]
+		}
+	}
 }
 ```
 
@@ -73,16 +77,23 @@ A region that could not be read is left out of that deployment and returns 404. 
 
 ## Supported regions
 
-| Code | Region | Code | Region |
-|---|---|---|---|
-| `cherkasy` | Cherkasy | `odessa` | Odesa |
-| `chernihiv` | Chernihiv | `poltava` | Poltava |
-| `chernivtsi` | Chernivtsi | `rivne` | Rivne |
-| `kharkiv` | Kharkiv | `sumy` | Sumy |
-| `khmelnytskyi` | Khmelnytskyi | `volyn` | Volyn |
-| `kirovohrad` | Kirovohrad | `zakarpattia` | Zakarpattia |
-| `lviv` | Lviv | `zaporizhia` | Zaporizhzhia |
-| | | `zhytomyr` | Zhytomyr |
+| Code           | Region       |
+| -------------- | ------------ |
+| `cherkasy`     | Cherkasy     |
+| `chernihiv`    | Chernihiv    |
+| `chernivtsi`   | Chernivtsi   |
+| `kharkiv`      | Kharkiv      |
+| `khmelnytskyi` | Khmelnytskyi |
+| `kirovohrad`   | Kirovohrad   |
+| `lviv`         | Lviv         |
+| `odessa`       | Odesa        |
+| `poltava`      | Poltava      |
+| `rivne`        | Rivne        |
+| `sumy`         | Sumy         |
+| `volyn`        | Volyn        |
+| `zakarpattia`  | Zakarpattia  |
+| `zaporizhia`   | Zaporizhzhia |
+| `zhytomyr`     | Zhytomyr     |
 
 ## Project structure
 
