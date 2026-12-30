@@ -43,28 +43,24 @@ Base URL: `https://vscrm.github.io/Svitlo-Radar_collector`
 curl https://vscrm.github.io/Svitlo-Radar_collector/lviv
 ```
 
-| Path        | Response                                         |
-| ----------- | ------------------------------------------------ |
+| Path | Response |
+|---|---|
 | `/{region}` | Schedule of the region (JSON, no file extension) |
-| `/health`   | `ok`                                             |
+| `/health` | `ok` |
 
 Example response:
 
 ```json
 {
-	"updatedAt": "2026-12-30T07:15:00+02:00",
-	"notice": null,
-	"days": {
-		"2026-12-30": {
-			"1.1": [
-				{
-					"start": "2026-12-30T08:00:00+02:00",
-					"end": "2026-12-30T10:00:00+02:00",
-					"possible": false
-				}
-			]
-		}
-	}
+  "updatedAt": "2026-12-30T07:15:00+02:00",
+  "notice": null,
+  "days": {
+    "2026-12-30": {
+      "1.1": [
+        {"start": "2026-12-30T08:00:00+02:00", "end": "2026-12-30T10:00:00+02:00", "possible": false}
+      ]
+    }
+  }
 }
 ```
 
@@ -77,23 +73,31 @@ A region that could not be read is left out of that deployment and returns 404. 
 
 ## Supported regions
 
-| Code           | Region       |
-| -------------- | ------------ |
-| `cherkasy`     | Cherkasy     |
-| `chernihiv`    | Chernihiv    |
-| `chernivtsi`   | Chernivtsi   |
-| `kharkiv`      | Kharkiv      |
-| `khmelnytskyi` | Khmelnytskyi |
-| `kirovohrad`   | Kirovohrad   |
-| `lviv`         | Lviv         |
-| `odessa`       | Odesa        |
-| `poltava`      | Poltava      |
-| `rivne`        | Rivne        |
-| `sumy`         | Sumy         |
-| `volyn`        | Volyn        |
-| `zakarpattia`  | Zakarpattia  |
-| `zaporizhia`   | Zaporizhzhia |
-| `zhytomyr`     | Zhytomyr     |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center" width="220">Code</th>
+      <th align="center" width="220">Region</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center"><code>cherkasy</code></td><td align="center">Cherkasy</td></tr>
+    <tr><td align="center"><code>chernihiv</code></td><td align="center">Chernihiv</td></tr>
+    <tr><td align="center"><code>chernivtsi</code></td><td align="center">Chernivtsi</td></tr>
+    <tr><td align="center"><code>kharkiv</code></td><td align="center">Kharkiv</td></tr>
+    <tr><td align="center"><code>khmelnytskyi</code></td><td align="center">Khmelnytskyi</td></tr>
+    <tr><td align="center"><code>kirovohrad</code></td><td align="center">Kirovohrad</td></tr>
+    <tr><td align="center"><code>lviv</code></td><td align="center">Lviv</td></tr>
+    <tr><td align="center"><code>odessa</code></td><td align="center">Odesa</td></tr>
+    <tr><td align="center"><code>poltava</code></td><td align="center">Poltava</td></tr>
+    <tr><td align="center"><code>rivne</code></td><td align="center">Rivne</td></tr>
+    <tr><td align="center"><code>sumy</code></td><td align="center">Sumy</td></tr>
+    <tr><td align="center"><code>volyn</code></td><td align="center">Volyn</td></tr>
+    <tr><td align="center"><code>zakarpattia</code></td><td align="center">Zakarpattia</td></tr>
+    <tr><td align="center"><code>zaporizhia</code></td><td align="center">Zaporizhzhia</td></tr>
+    <tr><td align="center"><code>zhytomyr</code></td><td align="center">Zhytomyr</td></tr>
+  </tbody>
+</table>
 
 ## Project structure
 
