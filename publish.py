@@ -26,7 +26,7 @@ async def main(folder=Path("site")):
     logging.info("%d of %d regions published", sum(results), len(results))
     if not any(results):
         raise SystemExit("Nothing was read, the published files are left as they are")
-    (folder / "health").write_text("ok", encoding="utf-8")
+    (folder / "health.html").write_text("ok", encoding="utf-8")
 
 
 if __name__ == "__main__":

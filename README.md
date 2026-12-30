@@ -39,16 +39,16 @@ flowchart LR
 
 Base URL: `https://vscrm.github.io/Svitlo-Radar_collector`
 
-Status check: [https://vscrm.github.io/Svitlo-Radar_collector/health](https://vscrm.github.io/Svitlo-Radar_collector/health)
+Status check: [https://vscrm.github.io/Svitlo-Radar_collector/health.html](https://vscrm.github.io/Svitlo-Radar_collector/health.html)
 
 ```bash
 curl https://vscrm.github.io/Svitlo-Radar_collector/lviv
 ```
 
-| Path        | Response                                         |
-| ----------- | ------------------------------------------------ |
-| `/{region}` | Schedule of the region (JSON, no file extension) |
-| `/health`   | `ok`                                             |
+| Path           | Response                                         |
+| -------------- | ------------------------------------------------ |
+| `/{region}`    | Schedule of the region (JSON, no file extension) |
+| `/health.html` | `ok`                                             |
 
 Example response:
 
@@ -176,7 +176,7 @@ Open the **Actions** tab at the top of the repository, select **Publish schedule
 
 - The run has a green check mark.
 - The log of the `python publish.py` step ends with `N of 15 regions published`.
-- `https://<user>.github.io/<repository>/health` returns `ok`.
+- `https://<user>.github.io/<repository>/health.html` returns `ok`.
 - A published region, for example `/lviv`, returns JSON.
 
 ### 5. Connect the backend
