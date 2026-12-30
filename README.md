@@ -39,28 +39,34 @@ flowchart LR
 
 Base URL: `https://vscrm.github.io/Svitlo-Radar_collector`
 
+Status check: [https://vscrm.github.io/Svitlo-Radar_collector/health](https://vscrm.github.io/Svitlo-Radar_collector/health)
+
 ```bash
 curl https://vscrm.github.io/Svitlo-Radar_collector/lviv
 ```
 
-| Path | Response |
-|---|---|
+| Path        | Response                                         |
+| ----------- | ------------------------------------------------ |
 | `/{region}` | Schedule of the region (JSON, no file extension) |
-| `/health` | `ok` |
+| `/health`   | `ok`                                             |
 
 Example response:
 
 ```json
 {
-  "updatedAt": "2026-12-30T07:15:00+02:00",
-  "notice": null,
-  "days": {
-    "2026-12-30": {
-      "1.1": [
-        {"start": "2026-12-30T08:00:00+02:00", "end": "2026-12-30T10:00:00+02:00", "possible": false}
-      ]
-    }
-  }
+	"updatedAt": "2026-12-30T07:15:00+02:00",
+	"notice": null,
+	"days": {
+		"2026-12-30": {
+			"1.1": [
+				{
+					"start": "2026-12-30T08:00:00+02:00",
+					"end": "2026-12-30T10:00:00+02:00",
+					"possible": false
+				}
+			]
+		}
+	}
 }
 ```
 
@@ -143,11 +149,55 @@ pytest
 
 ## Deployment
 
-1. Push the code to the `main` branch (the repository must be public for free hosting).
-2. Open **Settings → Pages → Source** and select **GitHub Actions**.
-3. Open **Actions → Publish schedules → Run workflow**.
+The collector runs entirely on GitHub: **Actions** reads the sources and **Pages** serves the files. No secrets or environment variables are needed.
 
-GitHub disables scheduled workflows in public repositories after 60 days without repository activity. Re-enable the workflow on the **Actions** tab.
+### 1. Create the repository
+
+Create a **public** repository on GitHub and push the code:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/<user>/<repository>.git
+git push -u origin main
+```
+
+### 2. Enable GitHub Pages
+
+Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The suggested Jekyll and Static HTML workflows are not needed.
+
+### 3. Run the workflow
+
+Open the **Actions** tab at the top of the repository, select **Publish schedules** and click **Run workflow**. Later runs start on the schedule.
+
+### 4. Verify
+
+- The run has a green check mark.
+- The log of the `python publish.py` step ends with `N of 15 regions published`.
+- `https://<user>.github.io/<repository>/health` returns `ok`.
+- A published region, for example `/lviv`, returns JSON.
+
+### 5. Connect the backend
+
+Set the collector address in the Svitlo-Radar backend environment, and point each region to it:
+
+```env
+COLLECTOR_URL=https://<user>.github.io/<repository>
+SCHEDULE_DIRECT_LVIV=${COLLECTOR_URL}/lviv
+```
+
+Add one `SCHEDULE_DIRECT_<REGION>` line for every [supported region](#supported-regions).
+
+### Troubleshooting
+
+| Problem                                      | Solution                                                                      |
+| -------------------------------------------- | ----------------------------------------------------------------------------- |
+| `Publish schedules` is missing               | Check that `.github/workflows/publish.yml` is on the `main` branch            |
+| `FetchError` for a region                    | The source could not be read; the backend uses its spare source if one is set |
+| Scheduled runs are late                      | GitHub may delay or skip them                                                 |
+| Schedule stopped after 60 days of inactivity | Re-enable the workflow on the **Actions** tab                                 |
 
 ## Built with
 
