@@ -1,0 +1,1 @@
+ukraine-energy-monitor @ https://github.com/fastiuk/ukraine-energy-monitor/archive/c803a9af0cac23df2624895d3257cfc00f107dc4.tar.gz
